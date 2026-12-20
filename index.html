@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оцифровка экономики стройки МКЖД — Коммерческое предложение</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        slateDark: '#0F172A',
+                        slateMid: '#1E293B',
+                        amberAccent: '#D97706',
+                        amberBright: '#F59E0B',
+                        emeraldSave: '#10B981',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Кастомные стили для ползунков калькулятора */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]:focus {
+            outline: none;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 8px;
+            cursor: pointer;
+            background: #334155;
+            border-radius: 9999px;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #F59E0B;
+            cursor: pointer;
+            -webkit-appearance: none;
+            margin-top: -8px;
+            box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.25);
+            transition: transform 0.15s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+        }
+        /* Плавное появление элементов */
+        .fade-transition {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        /* Тонкий паттерн архитектурной сетки для Hero */
+        .arch-grid {
+            background-image: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+    </style>
+</head>
+<body class="bg-[#F8FAFC] text-slate-900 font-sans antialiased selection:bg-amber-500 selection:text-white">
+
+    <!-- Индикатор прогресса чтения и верхняя навигация -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-[#0F172A]/95 backdrop-blur-md border-b border-slate-800 text-white">
+        <!-- Полоса прогресса -->
+        <div id="progressBar" class="h-1 bg-amber-500 w-0 transition-all duration-150"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#hero" class="flex items-center space-x-2 font-bold tracking-tight text-sm sm:text-base">
+                <span class="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                </span>
+                <span>FIN<span class="text-amber-500">.BUILD</span> ANALYTICS</span>
+            </a>
+
+            <nav class="hidden md:flex items-center space-x-6 text-sm text-slate-300 font-medium">
+                <a href="#diagnostics" class="hover:text-amber-400 transition">Диагностика</a>
+                <a href="#calculator" class="hover:text-amber-400 transition">Калькулятор ROI</a>
+                <a href="#dashboard" class="hover:text-amber-400 transition">Демо-пульт</a>
+                <a href="#solutions" class="hover:text-amber-400 transition">Форматы</a>
+                <a href="#cases" class="hover:text-amber-400 transition">Кейсы</a>
+            </nav>
+
+            <button onclick="openModal('Обсудить объект (шапка)')" class="bg-amber-600 hover:bg-amber-500 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg transition shadow-lg shadow-amber-900/20">
+                Обсудить объект
+            </button>
+        </div>
+    </header>
+
+    <!-- 1. Первый экран (Hero) -->
+    <section id="hero" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 bg-[#0F172A] text-white overflow-hidden arch-grid">
+        <div class="absolute inset-0 bg-gradient-to-br from-[#0F172A] via-[#1E293B]/90 to-[#0F172A] pointer-events-none"></div>
+        <!-- Декоративное свечение -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl">
+                <!-- Исправлен незакрытый тег бейджа -->
+                <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-slate-800/80 border border-slate-700 text-amber-400 text-xs font-semibold uppercase tracking-wider mb-6">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>Для собственников строительных компаний и девелоперов МКЖД</span>
+                </div>
+
+                <!-- Заголовок с чёткой иерархией -->
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.15] tracking-normal mb-6 text-white">
+                    Управляемая экономика стройки:
+                    <span class="block text-2xl sm:text-4xl lg:text-5xl font-bold text-slate-200 mt-3 leading-snug">
+                        как удерживать плановую маржу и видеть картину по объектам <span class="text-amber-500 whitespace-nowrap">за 5 минут в день</span>
+                    </span>
+                </h1>
+
+                <!-- Короткий продающий подзаголовок -->
+                <p class="text-base sm:text-xl text-slate-300 leading-relaxed max-w-2xl mb-10 font-light">
+                    Бизнес-анализ и финансово-управленческое сопровождение проектов <span class="text-white font-medium">без замены вашей текущей 1С и Excel</span>. Находим, где утекают 5–12% прибыли на сметах, закупках, графике и подрядчиках.
+                </p>
+
+                <!-- Кнопки действия (CTA) -->
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#calculator" class="inline-flex items-center justify-center px-8 py-4 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold text-base transition shadow-xl shadow-amber-900/30">
+                        <svg class="w-5 h-5 mr-2 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                        Рассчитать экономию
+                    </a>
+                    <a href="#contacts" class="inline-flex items-center justify-center px-8 py-4 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600 text-white font-semibold text-base transition">
+                        <span>Записаться на 1-часовую встречу</span>
+                        <svg class="w-5 h-5 ml-2 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </a>
+                </div>
+
+                <!-- Ключевые цифры доверия в аккуратной сетке -->
+                <div class="mt-14 pt-8 border-t border-slate-800/80 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                    <div class="p-4 rounded-xl bg-slate-800/40 border border-slate-800">
+                        <div class="text-2xl sm:text-3xl font-bold text-white">5–12%</div>
+                        <div class="text-xs sm:text-sm text-slate-400 mt-1 leading-snug">типичный потенциал сохранения маржи</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-800/40 border border-slate-800">
+                        <div class="text-2xl sm:text-3xl font-bold text-emerald-400">2–3 нед.</div>
+                        <div class="text-xs sm:text-sm text-slate-400 mt-1 leading-snug">экспресс-аудит одного объекта</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-800/40 border border-slate-800">
+                        <div class="text-2xl sm:text-3xl font-bold text-white">2–3 часа</div>
+                        <div class="text-xs sm:text-sm text-slate-400 mt-1 leading-snug">времени собственника в месяц</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-800/40 border border-slate-800">
+                        <div class="text-2xl sm:text-3xl font-bold text-amber-400">100% NDA</div>
+                        <div class="text-xs sm:text-sm text-slate-400 mt-1 leading-snug">до передачи любых файлов</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Блок «Где теряются 5–12% прибыли» (Интерактивная диагностика / чеклист) -->
+    <section id="diagnostics" class="py-20 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12">
+                <span class="text-amber-600 font-semibold text-sm uppercase tracking-wider">Экспресс-диагностика</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mt-2 mb-4">Где чаще всего теряются 5–12% прибыли</h2>
+                <p class="text-slate-600 text-lg">Отметьте ситуации, которые знакомы вам по текущим объектам. Система оценит уровень риска и предложит оптимальный первый шаг.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Карточка 1 -->
+                <label class="diag-card group relative flex flex-col justify-between p-6 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-amber-500/60 cursor-pointer transition select-none">
+                    <input type="checkbox" class="diag-checkbox sr-only" data-risk="Смета отдельно от факта">
+                    <div>
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-slate-900 text-amber-400 flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                            </div>
+                            <span class="check-badge inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white border border-slate-300 text-slate-600 group-hover:border-amber-400 transition">
+                                Есть у нас
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Смета живёт отдельно от факта</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">На старте объект выглядит прибыльным, а к сдаче маржа «сдувается» из-за неучтённых допработ и скачков цен на материалы, которые всплывают слишком поздно.</p>
+                    </div>
+                </label>
+
+                <!-- Карточка 2 -->
+                <label class="diag-card group relative flex flex-col justify-between p-6 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-amber-500/60 cursor-pointer transition select-none">
+                    <input type="checkbox" class="diag-checkbox sr-only" data-risk="Разрыв между графиком работ и проектным финансированием">
+                    <div>
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-slate-900 text-amber-400 flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            </div>
+                            <span class="check-badge inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white border border-slate-300 text-slate-600 group-hover:border-amber-400 transition">
+                                Есть у нас
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Разрыв между графиком работ и проектным финансированием</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">Графики выборки кредитной линии, закрытия КС-2/КС-3 и оплат подрядчикам не сведены в единую систему. Не отслеживается, как наполняемость эскроу относительно выборки кредита влияет на процентную ставку банка — возникают кассовые разрывы и лишние проценты.</p>
+                    </div>
+                </label>
+
+                <!-- Карточка 3 -->
+                <label class="diag-card group relative flex flex-col justify-between p-6 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-amber-500/60 cursor-pointer transition select-none">
+                    <input type="checkbox" class="diag-checkbox sr-only" data-risk="Слепая зона в отчётности">
+                    <div>
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-slate-900 text-amber-400 flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"></path></svg>
+                            </div>
+                            <span class="check-badge inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white border border-slate-300 text-slate-600 group-hover:border-amber-400 transition">
+                                Есть у нас
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Слепая зона в отчётности</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">Общей картины по объекту не видит никто: ПТО, сметчик, снабжение, прорабы и главбух контролируют только свой участок. Данные разбросаны по десяткам Excel-файлов с опозданием на 2–3 недели — это «посмертный» учёт.</p>
+                    </div>
+                </label>
+
+                <!-- Карточка 4 -->
+                <label class="diag-card group relative flex flex-col justify-between p-6 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-amber-500/60 cursor-pointer transition select-none">
+                    <input type="checkbox" class="diag-checkbox sr-only" data-risk="Непрозрачность подрядчиков (КС-2/КС-3)">
+                    <div>
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-slate-900 text-amber-400 flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                            </div>
+                            <span class="check-badge inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white border border-slate-300 text-slate-600 group-hover:border-amber-400 transition">
+                                Есть у нас
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Непрозрачность подрядчиков (КС-2/КС-3)</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">Сложно оперативно сверить, совпадают ли выставленные к оплате объёмы работ с фактическим выполнением на площадке и заложенными в проект лимитами.</p>
+                    </div>
+                </label>
+
+                <!-- Карточка 5: Календарный план строительства -->
+                <label class="diag-card md:col-span-2 group relative flex flex-col justify-between p-6 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-amber-500/60 cursor-pointer transition select-none">
+                    <input type="checkbox" class="diag-checkbox sr-only" data-risk="Срывы календарного плана строительства">
+                    <div>
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-slate-900 text-amber-400 flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                            </div>
+                            <span class="check-badge inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white border border-slate-300 text-slate-600 group-hover:border-amber-400 transition">
+                                Есть у нас
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">Срывы календарного плана строительства</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">Сдвиг графика критического пути не оцифрован в рублях. Каждый месяц задержки ввода «съедает» рентабельность за счёт лишних процентов по проектному финансированию, постоянных накладных расходов (техника, содержание площадки) и риска штрафов перед дольщиками по 214-ФЗ.</p>
+                    </div>
+                </label>
+            </div>
+
+            <!-- Динамический вывод диагностики -->
+            <div id="diagResultBox" class="mt-8 p-6 rounded-2xl bg-[#0F172A] text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-lg">
+                <div>
+                    <div class="flex items-center space-x-3">
+                        <span id="diagCountBadge" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-500 text-slate-900 font-bold text-sm">0</span>
+                        <h4 id="diagTitle" class="text-lg font-bold">Отметьте знакомые ситуации выше</h4>
+                    </div>
+                    <p id="diagText" class="text-slate-300 text-sm mt-2">Мы сразу покажем, на что стоит обратить внимание в первую очередь и как это влияет на маржу.</p>
+                    <div id="diagStepBox" class="hidden mt-3 p-3.5 rounded-xl bg-slate-800/90 border border-amber-500/40 text-sm">
+                        <span class="text-amber-400 font-semibold">Оптимальный первый шаг:</span>
+                        <span id="diagStepText" class="text-white ml-1"></span>
+                    </div>
+                </div>
+                <button id="diagActionBtn" onclick="openModal('Разбор рисков по результатам диагностики')" class="shrink-0 px-6 py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold text-sm transition">
+                    Обсудить эти риски
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Интерактивный калькулятор окупаемости (ROI) -->
+    <section id="calculator" class="py-20 bg-[#0F172A] text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12">
+                <span class="text-amber-400 font-semibold text-sm uppercase tracking-wider">Экономика внедрения</span>
+                <h2 class="text-3xl sm:text-4xl font-bold mt-2 mb-4">Калькулятор окупаемости (ROI)</h2>
+                <p class="text-slate-300 text-lg">Укажите бюджет строительства одного МКЖД и выберите сценарий, чтобы увидеть расчётную экономию и конкретные рычаги, за счёт которых она формируется.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Левая колонка: Ползунок бюджета и переключатель сценариев -->
+                <div class="lg:col-span-7 bg-[#1E293B] p-6 sm:p-8 rounded-2xl border border-slate-700/80 space-y-8">
+                    <!-- Ползунок 1: Бюджет строительства 1 МКЖД -->
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <label for="budgetSlider" class="text-sm font-medium text-slate-300">Бюджет строительства 1 МКЖД</label>
+                            <span id="budgetVal" class="text-xl sm:text-2xl font-bold text-amber-400">500 млн ₽</span>
+                        </div>
+                        <input id="budgetSlider" type="range" min="200" max="2000" step="50" value="500">
+                        <div class="flex justify-between text-xs text-slate-500 mt-1">
+                            <span>200 млн ₽</span>
+                            <span>1 млрд ₽</span>
+                            <span>2 млрд ₽</span>
+                        </div>
+                    </div>
+
+                    <!-- Переключатель сценариев -->
+                    <div>
+                        <div class="text-sm font-medium text-slate-300 mb-3">Выберите сценарий контроля и оптимизации:</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <button type="button" onclick="selectScenario('conservative')" id="scen-conservative" class="scenario-btn text-left p-4 rounded-xl border-2 transition">
+                                <div class="text-sm font-bold">Консервативный</div>
+                                <div class="text-xs opacity-80 mt-0.5">~1–2% (расчёт 1,5%)</div>
+                            </button>
+                            <button type="button" onclick="selectScenario('realistic')" id="scen-realistic" class="scenario-btn text-left p-4 rounded-xl border-2 transition">
+                                <div class="text-sm font-bold">Реалистичный</div>
+                                <div class="text-xs opacity-80 mt-0.5">~3–4% (расчёт 3,5%)</div>
+                            </button>
+                            <button type="button" onclick="selectScenario('complex')" id="scen-complex" class="scenario-btn text-left p-4 rounded-xl border-2 transition">
+                                <div class="text-sm font-bold">Комплексный эффект</div>
+                                <div class="text-xs opacity-80 mt-0.5">~5–7% (расчёт 6%)</div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Динамическая расшифровка источников экономии -->
+                    <div class="p-5 rounded-xl bg-[#0F172A] border border-slate-700/80">
+                        <div class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-2">За счёт чего формируется экономия</div>
+                        <p id="scenarioDesc" class="text-sm text-slate-200 leading-relaxed"></p>
+                    </div>
+                </div>
+
+                <!-- Правая колонка: Итоговые расчёты -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="bg-gradient-to-br from-emerald-900/60 to-slate-800 p-6 sm:p-8 rounded-2xl border border-emerald-500/40 shadow-xl">
+                        <div class="flex items-center justify-between">
+                            <div class="text-xs sm:text-sm text-emerald-300 font-semibold uppercase tracking-wider">Расчётная экономия</div>
+                            <span id="scenarioBadge" class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">1,5%</span>
+                        </div>
+                        <div id="totalSavingRes" class="text-4xl sm:text-5xl font-extrabold text-emerald-400 mt-3">7,5 млн ₽</div>
+                        <div class="mt-5 pt-4 border-t border-emerald-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <span class="text-sm text-slate-300">Эквивалент в сохранённых м²:</span>
+                            <span id="savedSqmRes" class="text-xl font-bold text-white">~ 68 м²</span>
+                        </div>
+                        <div class="text-xs text-slate-400 mt-1">* Расчёт при средней себестоимости 110 000 ₽/м².</div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-start space-x-3">
+                        <svg class="w-5 h-5 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <p class="text-xs sm:text-sm text-amber-200/90 leading-relaxed font-medium">
+                            Расчёт ориентировочный на основе типовой структуры потерь в МКЖД; точный потенциал экономии определяем только по итогам аудита вашего объекта.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Интерактивный макет «Пульт управления собственника» (Демо-дашборд) -->
+    <section id="dashboard" class="py-20 bg-[#F8FAFC]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                <div class="max-w-2xl">
+                    <span class="text-amber-600 font-semibold text-sm uppercase tracking-wider">Живой макет отчёта</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mt-2 mb-3">Пульт управления собственника</h2>
+                    <p class="text-slate-600 text-lg">Убираю лишние таблицы. Вы видите только то, что напрямую влияет на прибыль и безопасность бизнеса. Переключайте объекты:</p>
+                </div>
+
+                <!-- Табы переключения объектов -->
+                <div class="inline-flex p-1.5 bg-slate-200/80 rounded-xl overflow-x-auto max-w-full">
+                    <button onclick="switchDashboard('severny')" id="tab-severny" class="dash-tab px-4 py-2.5 rounded-lg text-sm font-semibold whitespace-nowrap transition bg-[#0F172A] text-white shadow">
+                        ЖК Северный (Корпус 1)
+                    </button>
+                    <button onclick="switchDashboard('parkovy')" id="tab-parkovy" class="dash-tab px-4 py-2.5 rounded-lg text-sm font-semibold whitespace-nowrap transition text-slate-600 hover:text-slate-900">
+                        ЖК Парковый (2 очередь)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Окно дашборда -->
+            <div class="bg-[#0F172A] rounded-3xl p-5 sm:p-8 shadow-2xl border border-slate-800 text-white">
+                <!-- Верхняя строка статуса -->
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-slate-800">
+                    <div>
+                        <div class="text-xs text-slate-400 uppercase tracking-wider">Активный контур</div>
+                        <div id="dashTitle" class="text-xl font-bold text-white mt-0.5">ЖК «Северный» (Корпус 1, 18 400 м²)</div>
+                    </div>
+                    <div class="flex items-center space-x-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-medium">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        <span id="dashStatus">Данные актуальны (обновлено сегодня, 09:00)</span>
+                    </div>
+                </div>
+
+                <!-- 4 KPI карточки -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-[#1E293B] p-5 rounded-2xl border border-slate-700/60">
+                        <div class="text-xs text-slate-400 mb-2">Прогнозная чистая прибыль</div>
+                        <div id="kpiProfit" class="text-2xl font-bold text-white">214,5 млн ₽</div>
+                        <div id="kpiProfitSub" class="text-xs text-emerald-400 mt-1.5">Рентабельность: 22,4% (план 23,0%)</div>
+                    </div>
+
+                    <div class="bg-[#1E293B] p-5 rounded-2xl border border-slate-700/60">
+                        <div class="text-xs text-slate-400 mb-2">Отклонение факта от сметы</div>
+                        <div id="kpiDeviation" class="text-2xl font-bold text-amber-400">+14,2 млн ₽</div>
+                        <div id="kpiDeviationSub" class="text-xs text-amber-300/90 mt-1.5">+2,8% к лимиту этапа</div>
+                    </div>
+
+                    <div class="bg-[#1E293B] p-5 rounded-2xl border border-slate-700/60">
+                        <div class="text-xs text-slate-400 mb-2">Платёжный календарь / Транши ПФ</div>
+                        <div id="kpiCash" class="text-2xl font-bold text-emerald-400">+38,0 млн ₽</div>
+                        <div id="kpiCashSub" class="text-xs text-slate-300 mt-1.5">По графику выборки проектного финансирования</div>
+                    </div>
+
+                    <div class="bg-[#1E293B] p-5 rounded-2xl border border-slate-700/60">
+                        <div class="text-xs text-slate-400 mb-2">Покрытие эскроу и ставка банка</div>
+                        <div id="kpiEscrow" class="text-2xl font-bold text-amber-400">68% • 11,4%</div>
+                        <div id="kpiEscrowSub" class="text-xs text-slate-300 mt-1.5">Эффективная ставка (базовая 16,5%)</div>
+                    </div>
+                </div>
+
+                <!-- Себестоимость 1 м² по этапам -->
+                <div class="bg-[#1E293B] p-5 rounded-2xl border border-slate-700/60 mb-6">
+                    <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
+                        <h4 class="font-bold text-sm sm:text-base">Себестоимость 1 м² по этапам (факт / план)</h4>
+                        <span id="dashSqmTotal" class="text-xs text-amber-400 font-semibold">Итого: 108 400 ₽/м² (план 105 500 ₽/м²)</span>
+                    </div>
+                    <div id="dashStages" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+                        <!-- Генерируется JS -->
+                    </div>
+                </div>
+
+                <!-- Календарный план и цена сдвига сроков -->
+                <div class="bg-[#1E293B] p-5 rounded-2xl border border-slate-700/60 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <div class="text-xs text-slate-400 uppercase tracking-wider mb-1">Календарный план строительства (критический путь)</div>
+                        <div id="dashScheduleStatus" class="text-base sm:text-lg font-bold text-amber-400">Отставание на 12 дней (этап: монолит / фасады)</div>
+                        <div id="dashScheduleDetail" class="text-xs text-slate-300 mt-1">При сдвиге ввода на 1 месяц: доп. проценты ПФ + накладные расходы площадки</div>
+                    </div>
+                    <div class="shrink-0 bg-[#0F172A] px-4 py-3 rounded-xl border border-slate-700 text-left sm:text-right">
+                        <div class="text-[11px] text-slate-400 uppercase tracking-wider">Цена 1 месяца сдвига</div>
+                        <div id="dashScheduleCost" class="text-xl font-extrabold text-rose-400">~ 3,8 млн ₽</div>
+                    </div>
+                </div>
+
+                <!-- Топ-3 причины перерасхода -->
+                <div class="bg-[#1E293B] p-6 rounded-2xl border border-slate-700/60">
+                    <div class="flex justify-between items-center mb-5">
+                        <h4 class="font-bold text-base sm:text-lg">Топ-3 позиции перерасхода за месяц</h4>
+                        <span class="text-xs text-slate-400">влияние на бюджет</span>
+                    </div>
+                    <div id="dashBars" class="space-y-4">
+                        <!-- Генерируется JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Линейка решений (3 формата работы) -->
+    <section id="solutions" class="py-20 bg-white border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12">
+                <span class="text-amber-600 font-semibold text-sm uppercase tracking-wider">Форматы сотрудничества</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mt-2 mb-4">Три шага к полному контролю над экономикой объектов</h2>
+                <p class="text-slate-600 text-lg">Не обязательно начинать с масштабного проекта — можно зайти с короткого аудита одного дома.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Карточка 1 -->
+                <div class="flex flex-col justify-between p-8 rounded-2xl border border-slate-200 bg-slate-50 hover:shadow-xl transition">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-4">
+                            <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Точка входа</span>
+                            <span class="inline-block px-3 py-1 rounded-full bg-slate-200 text-slate-800 text-xs font-semibold">До 2 новых объектов в месяц</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-2">1. Экспресс-аудит</h3>
+                        <div class="text-sm font-medium text-slate-500 mb-1">Срок: 2–3 недели</div>
+                        <div class="text-xl font-extrabold text-slate-900 mb-3">150 000 – 250 000 ₽</div>
+                        <p class="text-xs text-slate-600 bg-white border border-slate-200 rounded-lg p-3 mb-6">
+                            <span class="font-semibold text-slate-800">Ограничение загрузки:</span> глубокое ручное погружение лично в договоры, сметы и первичку без делегирования.
+                        </p>
+                        <ul class="space-y-3 text-sm text-slate-700 mb-8">
+                            <li class="flex items-start"><span class="text-emerald-600 mr-2 font-bold">✓</span>Разбираем экономику 1–2 текущих объектов (сметы, договоры, закупки, ДДС и проектное финансирование).</li>
+                            <li class="flex items-start"><span class="text-emerald-600 mr-2 font-bold">✓</span>Формируем карту финансовых потерь: где и сколько денег утекает сейчас.</li>
+                            <li class="flex items-start"><span class="text-emerald-600 mr-2 font-bold">✓</span>Пошаговый план закрытия утечек с быстрым эффектом.</li>
+                        </ul>
+                    </div>
+                    <button onclick="openModal('1. Экспресс-аудит (2–3 недели)')" class="w-full py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition">
+                        Выбрать формат
+                    </button>
+                </div>
+
+                <!-- Карточка 2 (Акцентная) -->
+                <div class="flex flex-col justify-between p-8 rounded-2xl border-2 border-amber-500 bg-[#0F172A] text-white shadow-2xl relative">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-4">
+                            <span class="inline-block px-3 py-1 rounded-full bg-amber-500 text-slate-900 text-xs font-bold">Внедрение</span>
+                            <span class="inline-block px-3 py-1 rounded-full bg-slate-800 border border-slate-600 text-amber-300 text-xs font-semibold">1–2 компании одновременно</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-2">2. Система управления объектами</h3>
+                        <div class="text-sm font-medium text-amber-400 mb-1">Срок: 1,5–3 месяца</div>
+                        <div class="text-xl font-extrabold text-white mb-3">450 000 – 900 000 ₽</div>
+                        <p class="text-xs text-slate-300 bg-slate-800/70 border border-slate-700 rounded-lg p-3 mb-6">
+                            <span class="font-semibold text-white">Ограничение загрузки:</span> требуется перестройка процессов и стыковка единой цепи — ПТО, сметчиков, снабжения, строителей и бухгалтерии.
+                        </p>
+                        <ul class="space-y-3 text-sm text-slate-300 mb-8">
+                            <li class="flex items-start"><span class="text-emerald-400 mr-2 font-bold">✓</span>Связка «Бюджет объекта → График работ → Закупки → Факт оплат и актов».</li>
+                            <li class="flex items-start"><span class="text-emerald-400 mr-2 font-bold">✓</span>Настройка наглядного дашборда собственника (как в демо выше).</li>
+                            <li class="flex items-start"><span class="text-emerald-400 mr-2 font-bold">✓</span>План-фактный анализ и прогноз кассовых разрывов на 3–6 месяцев.</li>
+                        </ul>
+                    </div>
+                    <button onclick="openModal('2. Система управления объектами (1,5–3 мес.)')" class="w-full py-3.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold text-sm transition shadow-lg">
+                        Выбрать формат
+                    </button>
+                </div>
+
+                <!-- Карточка 3 -->
+                <div class="flex flex-col justify-between p-8 rounded-2xl border border-slate-200 bg-slate-50 hover:shadow-xl transition">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-4">
+                            <span class="inline-block px-3 py-1 rounded-full bg-slate-200 text-slate-800 text-xs font-bold">Сопровождение</span>
+                            <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold">До 3–4 постоянных клиентов</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-2">3. Внешний бизнес-аналитик</h3>
+                        <div class="text-sm font-medium text-slate-500 mb-1">Формат: ежемесячная подписка</div>
+                        <div class="text-xl font-extrabold text-slate-900 mb-3">120 000 – 200 000 ₽ / мес.</div>
+                        <p class="text-xs text-slate-600 bg-white border border-slate-200 rounded-lg p-3 mb-6">
+                            <span class="font-semibold text-slate-800">Ограничение загрузки:</span> регулярный контроль настроенной системы и защита цифр перед собственником и банками.
+                        </p>
+                        <ul class="space-y-3 text-sm text-slate-700 mb-8">
+                            <li class="flex items-start"><span class="text-emerald-600 mr-2 font-bold">✓</span>Регулярный контроль отклонений и защита цифр перед собственником и банками.</li>
+                            <li class="flex items-start"><span class="text-emerald-600 mr-2 font-bold">✓</span>Оперативный пересчёт юнит-экономики при росте цен или изменении проекта.</li>
+                            <li class="flex items-start"><span class="text-emerald-600 mr-2 font-bold">✓</span>Независимый аналитик на вашей стороне с опорой на факты, а не доклады.</li>
+                        </ul>
+                    </div>
+                    <button onclick="openModal('3. Внешний бизнес-аналитик (подписка)')" class="w-full py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition">
+                        Выбрать формат
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Блок «Без остановки стройки и лишней нагрузки» (Снятие возражений) -->
+    <section class="py-20 bg-[#F8FAFC] border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12">
+                <span class="text-amber-600 font-semibold text-sm uppercase tracking-wider">Безопасное внедрение</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mt-2">Без остановки стройки и лишней нагрузки</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center font-bold mb-4">01</div>
+                    <h3 class="font-bold text-slate-900 mb-2">Работаем с тем, что есть</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Не заставляю переходить на дорогую ERP с первого дня. Сначала собираю и структурирую данные из ваших текущих 1С, смет и Excel.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center font-bold mb-4">02</div>
+                    <h3 class="font-bold text-slate-900 mb-2">Минимум вашего времени</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">От собственника требуется 2–3 часа в месяц: на постановку целей на старте и регулярный разбор итоговых цифр.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center font-bold mb-4">03</div>
+                    <h3 class="font-bold text-slate-900 mb-2">Не ревизор, а бизнес-инженер</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Без саботажа со стороны ПТО, сметчиков, снабжения и строителей: не ищу виноватых, а помогаю всей цепи навести порядок в данных и снять с них ручную рутину.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center font-bold mb-4">04</div>
+                    <h3 class="font-bold text-slate-900 mb-2">Жёсткий NDA с первого дня</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Подписываем соглашение о неразглашении (NDA) до передачи любых договоров, смет и финансовых выгрузок.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Опыт и кейсы -->
+    <section id="cases" class="py-20 bg-white border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12">
+                <span class="text-amber-600 font-semibold text-sm uppercase tracking-wider">Подтверждённая практика</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mt-2">Опыт, который измеряется в рублях</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Кейс 1 -->
+                <div class="p-8 rounded-2xl border border-slate-200 bg-slate-50">
+                    <div class="text-xs font-bold text-amber-600 uppercase tracking-wider mb-2">Кейс 01 • Застройщик</div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-5">2 дома комфорт-класса (~18 000 м²)</h3>
+                    <div class="space-y-4 text-sm">
+                        <div>
+                            <span class="font-bold text-slate-900">Было:</span>
+                            <span class="text-slate-600"> отсутствие сводного план-факта; перерасход по инженерии и фасадам вскрывался постфактум после подписания КС-2.</span>
+                        </div>
+                        <div>
+                            <span class="font-bold text-slate-900">Сделал:</span>
+                            <span class="text-slate-600"> внедрил еженедельный контроль закупок против лимитов сметы и настроил платёжный календарь с учётом графика выборки проектного финансирования; отдельно оцифровал влияние наполняемости эскроу-счетов на эффективную ставку по кредитной линии.</span>
+                        </div>
+                        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-medium">
+                            <span class="font-bold">Результат:</span> выявлено и предотвращено завышений на X млн ₽; прогноз ДДС и траншей банка выровнен на 4 месяца вперёд.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Кейс 2 -->
+                <div class="p-8 rounded-2xl border border-slate-200 bg-slate-50">
+                    <div class="text-xs font-bold text-amber-600 uppercase tracking-wider mb-2">Кейс 02 • Генподрядчик / Девелопер</div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-5">Жилой комплекс</h3>
+                    <div class="space-y-4 text-sm">
+                        <div>
+                            <span class="font-bold text-slate-900">Было:</span>
+                            <span class="text-slate-600"> учёт в 14 разрозненных Excel-файлах, сбор отчёта занимал 2 недели.</span>
+                        </div>
+                        <div>
+                            <span class="font-bold text-slate-900">Сделал:</span>
+                            <span class="text-slate-600"> автоматизировал сбор данных из 1С и смет в единый дашборд.</span>
+                        </div>
+                        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-medium">
+                            <span class="font-bold">Результат:</span> сборка отчёта сократилась до 1 дня, маржинальность видна еженедельно.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Финальный экран (CTA) -->
+    <section id="contacts" class="py-20 sm:py-24 bg-[#0F172A] text-white relative overflow-hidden arch-grid">
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Левая колонка: Текст и контакты -->
+                <div class="lg:col-span-7 text-left">
+                    <span class="text-amber-400 font-semibold text-sm uppercase tracking-wider">Следующий шаг</span>
+                    <h2 class="text-3xl sm:text-5xl font-extrabold mt-2 mb-6 leading-tight">Давайте разберём экономику вашего текущего объекта</h2>
+                    <p class="text-lg text-slate-300 mb-8 font-light leading-relaxed">
+                        Предлагаю начать с <strong class="text-white font-semibold">1-часовой рабочей встречи</strong> (лично или онлайн) — без продаж и презентаций ради презентаций. За 60 минут спокойно разберём текущую структуру одного вашего объекта (этап, сметные лимиты, график проектного финансирования и продаж) и наметим 2–3 конкретные точки, где можно удержать маржу или снизить стоимость денег уже в этом квартале.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                        <div class="p-4 rounded-xl bg-slate-800/80 border border-slate-700">
+                            <div class="text-xs text-slate-400 mb-1">Телефон</div>
+                            <div class="text-sm font-semibold text-white">[+7 (___) ___-__-__]</div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-800/80 border border-slate-700">
+                            <div class="text-xs text-slate-400 mb-1">Telegram</div>
+                            <div class="text-sm font-semibold text-amber-400">[@username]</div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-800/80 border border-slate-700">
+                            <div class="text-xs text-slate-400 mb-1">Email</div>
+                            <div class="text-sm font-semibold text-white">[name@domain.ru]</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Правая колонка: Простая форма обратной связи -->
+                <div class="lg:col-span-5 bg-white text-slate-900 p-6 sm:p-8 rounded-3xl shadow-2xl">
+                    <div id="footerFormState">
+                        <h3 class="text-xl font-bold mb-1">Записаться на 1-часовую встречу</h3>
+                        <p class="text-xs text-slate-600 mb-5">При необходимости сначала подпишем NDA до передачи любых выгрузок.</p>
+                        <form onsubmit="submitFooterForm(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Ваше имя *</label>
+                                <input type="text" required placeholder="Александр" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Телефон или Telegram *</label>
+                                <input type="text" required placeholder="+7 (___) ___-__-__ или @username" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Текущий этап объекта</label>
+                                <select class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none text-sm bg-white">
+                                    <option value="">Выберите этап...</option>
+                                    <option>Проектирование / подготовка площадки</option>
+                                    <option>Котлован / фундамент / монолит</option>
+                                    <option>Кладка / фасады / кровля</option>
+                                    <option>Инженерные сети / отделка</option>
+                                    <option>Благоустройство / ввод в эксплуатацию</option>
+                                    <option>Несколько объектов на разных этапах</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="w-full py-3.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-sm transition shadow-lg">
+                                Записаться на 1-часовую встречу
+                            </button>
+                        </form>
+                    </div>
+                    <div id="footerSuccessState" class="hidden text-center py-10">
+                        <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-3">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-900 mb-1">Заявка отправлена</h4>
+                        <p class="text-sm text-slate-600">Свяжусь с вами в рабочее время в течение 2 часов.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-14 pt-6 border-t border-slate-800 text-center text-xs text-slate-400">
+                © 2026 FIN.BUILD Analytics • Бизнес-анализ и финансово-управленческое сопровождение проектов МКЖД
+            </div>
+        </div>
+    </section>
+
+    <!-- Модальное окно заявки -->
+    <div id="leadModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative text-slate-900">
+            <button onclick="closeModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+
+            <div id="modalFormState">
+                <h3 class="text-2xl font-bold mb-2">Обсудить ваш объект</h3>
+                <p class="text-sm text-slate-600 mb-6">Оставьте контакты — согласуем удобное время для 1-часовой рабочей встречи (при необходимости сначала подпишем NDA).</p>
+
+                <form id="leadForm" onsubmit="submitForm(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Ваше имя *</label>
+                        <input type="text" required placeholder="Например, Александр" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none text-sm">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Компания или название ЖК</label>
+                        <input type="text" placeholder="Например, СЗ «СтройИнвест» / ЖК Северный" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none text-sm">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Выбранный формат / контекст</label>
+                        <input id="modalFormatInput" type="text" readonly class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-sm font-medium">
+                    </div>
+
+                    <div id="modalRisksPreview" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+                        <span class="font-bold">Отмеченные в диагностике риски:</span> <span id="modalRisksList"></span>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">Телефон или Telegram *</label>
+                        <input type="text" required placeholder="+7 (___) ___-__-__ или @username" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none text-sm">
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-sm transition shadow-lg mt-2">
+                        Отправить заявку на встречу
+                    </button>
+                </form>
+            </div>
+
+            <!-- Экран успешной отправки -->
+            <div id="modalSuccessState" class="hidden text-center py-8">
+                <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                </div>
+                <h3 class="text-2xl font-bold text-slate-900 mb-2">Заявка принята!</h3>
+                <p class="text-sm text-slate-600 mb-6">Спасибо! В рабочее время я свяжусь с вами в течение 2 часов, чтобы подтвердить время встречи.</p>
+                <button onclick="closeModal()" class="px-8 py-3 rounded-xl bg-slate-900 text-white font-semibold text-sm hover:bg-slate-800 transition">
+                    Вернуться к презентации
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Индикатор прогресса чтения
+        window.addEventListener('scroll', () => {
+            const winScroll = document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+
+        // 2. Интерактивная диагностика болей
+        const checkboxes = document.querySelectorAll('.diag-checkbox');
+        const selectedRisks = [];
+
+        checkboxes.forEach(cb => {
+            cb.addEventListener('change', () => {
+                const card = cb.closest('.diag-card');
+                const badge = card.querySelector('.check-badge');
+                const riskName = cb.dataset.risk;
+
+                if (cb.checked) {
+                    card.classList.add('border-amber-500', 'bg-amber-50/40');
+                    card.classList.remove('border-slate-200', 'bg-slate-50');
+                    badge.textContent = '✓ Отмечено';
+                    badge.classList.add('bg-amber-500', 'text-white', 'border-amber-500');
+                    badge.classList.remove('bg-white', 'text-slate-600');
+                    if (!selectedRisks.includes(riskName)) selectedRisks.push(riskName);
+                } else {
+                    card.classList.remove('border-amber-500', 'bg-amber-50/40');
+                    card.classList.add('border-slate-200', 'bg-slate-50');
+                    badge.textContent = 'Есть у нас';
+                    badge.classList.remove('bg-amber-500', 'text-white', 'border-amber-500');
+                    badge.classList.add('bg-white', 'text-slate-600');
+                    const idx = selectedRisks.indexOf(riskName);
+                    if (idx > -1) selectedRisks.splice(idx, 1);
+                }
+                updateDiagSummary();
+            });
+        });
+
+        function updateDiagSummary() {
+            const count = selectedRisks.length;
+            const badge = document.getElementById('diagCountBadge');
+            const title = document.getElementById('diagTitle');
+            const text = document.getElementById('diagText');
+            const stepBox = document.getElementById('diagStepBox');
+            const stepText = document.getElementById('diagStepText');
+            const actionBtn = document.getElementById('diagActionBtn');
+
+            badge.textContent = count;
+
+            if (count === 0) {
+                title.textContent = 'Отметьте знакомые ситуации выше';
+                text.textContent = 'Мы сразу покажем, на что стоит обратить внимание в первую очередь и как это влияет на маржу.';
+                stepBox.classList.add('hidden');
+                actionBtn.textContent = 'Обсудить эти риски';
+                actionBtn.setAttribute('onclick', "openModal('Разбор рисков по результатам диагностики')");
+            } else if (count === 1) {
+                title.textContent = 'Выявлена 1 точка риска — потенциальная потеря 1–3% маржи';
+                text.textContent = `Узкое место: ${selectedRisks[0]}.`;
+                stepText.textContent = '1-часовая рабочая встреча для разбора именно этого узкого места и оценки необходимости экспресс-аудита.';
+                stepBox.classList.remove('hidden');
+                actionBtn.textContent = 'Записаться на 1-часовой разбор';
+                actionBtn.setAttribute('onclick', "openModal('1-часовой разбор по 1 выявленному риску')");
+            } else if (count === 2 || count === 3) {
+                title.textContent = `Выявлено ${count} точки риска — высокий риск потери 3–7% прибыли`;
+                text.textContent = 'Разрозненный учёт и контроль уже заметно влияют на себестоимость и сроки.';
+                stepText.textContent = 'Экспресс-аудит 1 текущего объекта (2–3 недели), чтобы оцифровать реальные утечки и составить план их закрытия.';
+                stepBox.classList.remove('hidden');
+                actionBtn.textContent = 'Запросить экспресс-аудит';
+                actionBtn.setAttribute('onclick', "openModal('1. Экспресс-аудит (2–3 недели) по результатам диагностики')");
+            } else {
+                title.textContent = 'Комплексный риск: потеря до 8–12% маржи объекта';
+                text.textContent = `Отмечено ${count} из 5 критических факторов — нужен системный контроль сметы, графика, закупок и проектного финансирования.`;
+                stepText.textContent = 'Экспресс-аудит (2–3 недели) с последующим переходом к внедрению единой системы управления объектами.';
+                stepBox.classList.remove('hidden');
+                actionBtn.textContent = 'Обсудить внедрение системы';
+                actionBtn.setAttribute('onclick', "openModal('2. Система управления объектами (по результатам диагностики)')");
+            }
+        }
+
+        // 3. Калькулятор ROI со сценариями и расшифровкой источников экономии
+        const budgetSlider = document.getElementById('budgetSlider');
+        const scenarios = {
+            conservative: {
+                pct: 1.5,
+                badge: '1,5%',
+                desc: 'Точечная проверка закрывающих документов и закупок (выявление завышенных расценок против рынка, задвоения объёмов в КС-2/КС-3 и несогласованных допработ).'
+            },
+            realistic: {
+                pct: 3.5,
+                badge: '3,5%',
+                desc: 'Всё из консервативного сценария + системный контроль лимитов сметы и тендеров до подписания договоров, превентивная блокировка закупок сверх лимитов и фиксация цен по ключевым позициям (бетон, арматура, инженерия).'
+            },
+            complex: {
+                pct: 6,
+                badge: '6%',
+                desc: 'Всё вышеперечисленное + жёсткий контроль календарного плана (критический путь), снижение расходов на обслуживание долга (баланс темпов продаж / наполняемости эскроу и выборки траншей банка) и минимизация штрафов/простоев за счёт синхронизации графиков.'
+            }
+        };
+        let activeScenario = 'realistic';
+
+        function formatRub(millions) {
+            if (millions >= 1000) {
+                return (millions / 1000).toFixed(2).replace('.', ',') + ' млрд ₽';
+            }
+            return millions.toFixed(1).replace('.', ',').replace(',0', '') + ' млн ₽';
+        }
+
+        function selectScenario(key) {
+            activeScenario = key;
+            document.querySelectorAll('.scenario-btn').forEach(btn => {
+                btn.classList.remove('border-amber-500', 'bg-amber-500/15', 'text-white');
+                btn.classList.add('border-slate-700', 'bg-slate-800/50', 'text-slate-300', 'hover:border-slate-500');
+            });
+            const activeBtn = document.getElementById(`scen-${key}`);
+            activeBtn.classList.remove('border-slate-700', 'bg-slate-800/50', 'text-slate-300', 'hover:border-slate-500');
+            activeBtn.classList.add('border-amber-500', 'bg-amber-500/15', 'text-white');
+            updateCalc();
+        }
+
+        function updateCalc() {
+            const budget = parseFloat(budgetSlider.value); // млн
+            const sc = scenarios[activeScenario];
+
+            document.getElementById('budgetVal').textContent = formatRub(budget);
+            document.getElementById('scenarioBadge').textContent = sc.badge;
+            document.getElementById('scenarioDesc').textContent = sc.desc;
+
+            const saving = budget * (sc.pct / 100); // млн
+            const sqmSaved = Math.round((saving * 1000000) / 110000);
+
+            document.getElementById('totalSavingRes').textContent = formatRub(saving);
+            document.getElementById('savedSqmRes').textContent = `~ ${sqmSaved.toLocaleString('ru-RU')} м²`;
+        }
+
+        budgetSlider.addEventListener('input', updateCalc);
+        selectScenario('realistic');
+
+        // 4. Интерактивный демо-дашборд
+        const dashboardData = {
+            severny: {
+                title: 'ЖК «Северный» (Корпус 1, 18 400 м²)',
+                profit: '214,5 млн ₽',
+                profitSub: 'Рентабельность: 22,4% (план 23,0%)',
+                deviation: '+14,2 млн ₽',
+                deviationSub: '+2,8% к лимиту этапа (монолит)',
+                deviationColor: 'text-amber-400',
+                cash: '+38,0 млн ₽',
+                cashSub: 'Запас по графику выборки траншей ПФ',
+                cashColor: 'text-emerald-400',
+                escrow: '68% • 11,4%',
+                escrowSub: 'Покрытие кредита эскроу → эффективная ставка',
+                sqmTotal: 'Итого: 108 400 ₽/м² (план 105 500 ₽/м²)',
+                scheduleStatus: 'Отставание на 12 дней (этап: монолит / фасады)',
+                scheduleDetail: 'При сдвиге ввода на 1 месяц: доп. проценты ПФ + накладные расходы площадки',
+                scheduleCost: '~ 3,8 млн ₽',
+                stages: [
+                    { name: 'Монолит', fact: '42 100 ₽', plan: '39 800 ₽', over: true },
+                    { name: 'Кладка', fact: '18 400 ₽', plan: '18 600 ₽', over: false },
+                    { name: 'Фасады', fact: '21 900 ₽', plan: '21 500 ₽', over: true },
+                    { name: 'Инженерия', fact: '20 100 ₽', plan: '19 700 ₽', over: true },
+                    { name: 'Благоустройство', fact: '5 900 ₽', plan: '5 900 ₽', over: false }
+                ],
+                bars: [
+                    { label: 'Арматура и бетон (рост закупочной цены)', amount: '6,8 млн ₽', pct: 82 },
+                    { label: 'Допработы по монолиту (вне сметы)', amount: '4,5 млн ₽', pct: 55 },
+                    { label: 'Простой башенного крана и техники', amount: '2,9 млн ₽', pct: 34 }
+                ]
+            },
+            parkovy: {
+                title: 'ЖК «Парковый» (2 очередь, 14 200 м²)',
+                profit: '162,0 млн ₽',
+                profitSub: 'Рентабельность: 19,8% (план 21,5%)',
+                deviation: '+21,6 млн ₽',
+                deviationSub: '+4,1% к лимиту этапа (инженерия)',
+                deviationColor: 'text-rose-400',
+                cash: '-11,4 млн ₽',
+                cashSub: 'Риск разрыва через 22 дня (сдвиг транша ПФ)',
+                cashColor: 'text-rose-400',
+                escrow: '41% • 14,8%',
+                escrowSub: 'Низкое покрытие эскроу → рост ставки банка',
+                sqmTotal: 'Итого: 112 900 ₽/м² (план 108 000 ₽/м²)',
+                scheduleStatus: 'Отставание на 28 дней (этап: инженерия)',
+                scheduleDetail: 'Критическое влияние на дату ввода и риск штрафов по 214-ФЗ',
+                scheduleCost: '~ 4,9 млн ₽',
+                stages: [
+                    { name: 'Монолит', fact: '38 900 ₽', plan: '38 500 ₽', over: true },
+                    { name: 'Кладка', fact: '19 200 ₽', plan: '19 200 ₽', over: false },
+                    { name: 'Фасады', fact: '23 400 ₽', plan: '22 100 ₽', over: true },
+                    { name: 'Инженерия', fact: '25 200 ₽', plan: '22 200 ₽', over: true },
+                    { name: 'Благоустройство', fact: '6 200 ₽', plan: '6 000 ₽', over: true }
+                ],
+                bars: [
+                    { label: 'Вентиляция и ИТП (корректировка проекта)', amount: '11,2 млн ₽', pct: 90 },
+                    { label: 'Кабельная продукция (незапланированный объём)', amount: '6,1 млн ₽', pct: 52 },
+                    { label: 'Подрядчик по фасадным работам (переплата по КС)', amount: '4,3 млн ₽', pct: 38 }
+                ]
+            }
+        };
+
+        function switchDashboard(key) {
+            const d = dashboardData[key];
+            document.getElementById('dashTitle').textContent = d.title;
+            document.getElementById('kpiProfit').textContent = d.profit;
+            document.getElementById('kpiProfitSub').textContent = d.profitSub;
+            
+            const devEl = document.getElementById('kpiDeviation');
+            devEl.textContent = d.deviation;
+            devEl.className = `text-2xl font-bold ${d.deviationColor}`;
+            document.getElementById('kpiDeviationSub').textContent = d.deviationSub;
+
+            const cashEl = document.getElementById('kpiCash');
+            cashEl.textContent = d.cash;
+            cashEl.className = `text-2xl font-bold ${d.cashColor}`;
+            document.getElementById('kpiCashSub').textContent = d.cashSub;
+
+            document.getElementById('kpiEscrow').textContent = d.escrow;
+            document.getElementById('kpiEscrowSub').textContent = d.escrowSub;
+            document.getElementById('dashSqmTotal').textContent = d.sqmTotal;
+            document.getElementById('dashScheduleStatus').textContent = d.scheduleStatus;
+            document.getElementById('dashScheduleDetail').textContent = d.scheduleDetail;
+            document.getElementById('dashScheduleCost').textContent = d.scheduleCost;
+
+            document.getElementById('dashStages').innerHTML = d.stages.map(s => `
+                <div class="p-3 rounded-xl bg-slate-800/80 border border-slate-700/70">
+                    <div class="text-xs text-slate-400 mb-1">${s.name}</div>
+                    <div class="text-base font-bold ${s.over ? 'text-amber-400' : 'text-emerald-400'}">${s.fact}</div>
+                    <div class="text-[11px] text-slate-400">План: ${s.plan}</div>
+                </div>
+            `).join('');
+
+            const barsContainer = document.getElementById('dashBars');
+            barsContainer.innerHTML = d.bars.map(b => `
+                <div>
+                    <div class="flex justify-between text-xs sm:text-sm mb-1.5">
+                        <span class="text-slate-200 font-medium">${b.label}</span>
+                        <span class="text-amber-400 font-bold">${b.amount}</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-amber-600 to-amber-400 rounded-full transition-all duration-500" style="width: ${b.pct}%"></div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Активный стиль таба
+            document.querySelectorAll('.dash-tab').forEach(btn => {
+                btn.classList.remove('bg-[#0F172A]', 'text-white', 'shadow');
+                btn.classList.add('text-slate-600');
+            });
+            const activeBtn = document.getElementById(`tab-${key}`);
+            activeBtn.classList.add('bg-[#0F172A]', 'text-white', 'shadow');
+            activeBtn.classList.remove('text-slate-600');
+        }
+        switchDashboard('severny');
+
+        // 5. Модальное окно и форма в футере
+        const modal = document.getElementById('leadModal');
+        const formState = document.getElementById('modalFormState');
+        const successState = document.getElementById('modalSuccessState');
+
+        function openModal(formatText) {
+            document.getElementById('modalFormatInput').value = formatText || 'Консультация по объекту';
+            const risksBox = document.getElementById('modalRisksPreview');
+            const risksList = document.getElementById('modalRisksList');
+
+            if (selectedRisks.length > 0) {
+                risksBox.classList.remove('hidden');
+                risksList.textContent = selectedRisks.join(', ');
+            } else {
+                risksBox.classList.add('hidden');
+            }
+
+            formState.classList.remove('hidden');
+            successState.classList.add('hidden');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitForm(e) {
+            e.preventDefault();
+            formState.classList.add('hidden');
+            successState.classList.remove('hidden');
+        }
+
+        function submitFooterForm(e) {
+            e.preventDefault();
+            document.getElementById('footerFormState').classList.add('hidden');
+            document.getElementById('footerSuccessState').classList.remove('hidden');
+        }
+
+        // Закрытие по клику вне окна
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+    </script>
+</body>
+</html>
